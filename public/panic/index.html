@@ -7,8 +7,8 @@
     <meta name="referrer" content="no-referrer" />
     <title>are you having a panic attack?</title>
     <link rel="icon" href="./sun.webp" />
-    <link rel="stylesheet" href="./style.css?v=2" />
-    <script defer src="./page.js?v=2"></script>
+    <link rel="stylesheet" href="./style.css?v=3" />
+    <script defer src="./page.js?v=3"></script>
   </head>
   <body>
     <div id="background"></div>
@@ -128,18 +128,76 @@
         </div>
         <button class="key compact orange" id="choose"><span>continue</span></button>
         <div id="reflection" hidden>
-          <p>your intelligence didn’t change. the page just moved a number.</p>
+          <p><strong>just because you’re anxious about something doesn’t make it more true.</strong></p>
           <p>
-            <b>just because you’re anxious about something doesn’t make it more true.</b> your brain can
-            turn “what if that was a sign?” into “i knew it all along.” you can remember exactly what
-            someone said and still be unsure what they meant.
+            you can trust yourself and still question the story your brain is telling right now. when
+            you’re scared, it’s easy to start with a conclusion and work backwards, looking for proof.
           </p>
-          <p class="study">
-            in
-            <a href="https://pubmed.ncbi.nlm.nih.gov/17201568/" target="_blank" rel="noopener noreferrer"
-              >a review of 172 studies</a
-            >, people with anxiety tended to pay more attention to possible threats.
+          <p>
+            replaying one conversation ten times doesn’t give you ten pieces of evidence. it’s still one
+            conversation.
           </p>
+          <button class="key compact orange" id="look"><span>continue</span></button>
+        </div>
+      </section>
+      <section id="friend" hidden>
+        <p>
+          imagine typing out every thought you’ve had in the last few minutes, exactly as it came to you,
+          and sending it to a friend.
+        </p>
+        <p>
+          <strong
+            >if they read it back to you, would each thought follow from the last? where did you make a
+            leap?</strong
+          >
+        </p>
+        <p>
+          you don’t have to follow that thought all the way to the end. let’s give your brain something
+          else to do for a minute.
+        </p>
+        <button class="key compact orange" id="pause"><span>continue</span></button>
+      </section>
+      <section id="gallery" hidden>
+        <p>i want you to focus on this image for ten full seconds.</p>
+        <div id="canvas"><img id="painting" alt="" draggable="false" /></div>
+        <div id="watch" role="timer" aria-label="Seconds remaining">
+          <span id="seconds">10</span>
+          <div id="track"><div id="progress"></div></div>
+        </div>
+        <button class="key compact" id="retry" hidden><span>try again</span></button>
+      </section>
+      <section id="explore" hidden>
+        <div class="thought">
+          <p>
+            it’s hard having a powerful brain that runs in ten directions at once. a face flashes by. a
+            moment comes back. suddenly you can hear exactly how somebody said one word.
+          </p>
+          <p>
+            if your brain wants to investigate something at the speed of light, let’s give it a different
+            mystery. no pressure to do anything big or creative.
+            <strong>what’s something you could get curious about that won’t hurt you?</strong>
+          </p>
+        </div>
+        <div class="note">
+          <textarea
+            id="idea"
+            rows="2"
+            autocomplete="off"
+            aria-label="Something to get curious about"
+            placeholder="i wonder why…"
+          ></textarea>
+          <div class="note-actions">
+            <button class="key compact orange" id="notes" disabled><span>save to my notes</span></button>
+            <button class="key compact" id="copy" disabled><span aria-live="polite">copy</span></button>
+          </div>
+          <small id="note-status" role="status"></small>
+        </div>
+        <div class="links">
+          <a href="https://en.wikipedia.org/wiki/Ghost" target="_blank" rel="noopener noreferrer"
+            >ghosts on wikipedia</a
+          >
+          <a id="nature" target="_blank" rel="noopener noreferrer"></a>
+          <a id="met" target="_blank" rel="noopener noreferrer"></a>
         </div>
       </section>
       <a id="saved" target="_blank" rel="noopener noreferrer" hidden></a>

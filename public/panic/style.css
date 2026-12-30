@@ -528,7 +528,7 @@ a {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
 }
-a[target]:not(.credit):not(.study a)::after {
+a[target]:not(.credit)::after {
   content: " ↗";
   display: inline;
 }
@@ -688,24 +688,16 @@ a[target]:not(.credit):not(.study a)::after {
     bold 15px ui-monospace,
     monospace;
 }
+#friend,
 #reflection {
   display: grid;
+  justify-items: center;
   gap: 16px;
   max-width: 580px;
   font-size: clamp(19px, 2vw, 24px);
   line-height: 1.32;
   letter-spacing: -0.027em;
   text-wrap: balance;
-}
-#reflection p:first-child,
-.study {
-  font-size: clamp(16px, 1.4vw, 18px);
-  color: #57534d;
-}
-#reflection b {
-  display: block;
-  margin-bottom: 10px;
-  color: #181511;
 }
 #back {
   width: 60px;
@@ -811,7 +803,7 @@ main > :is(h1, #answers, #exercise, section, .actions, #saved) {
   z-index: 2;
   pointer-events: none;
 }
-main :is(button, a, input) {
+main :is(button, a, input, textarea) {
   pointer-events: auto;
 }
 main > #saved {
@@ -878,5 +870,238 @@ main[data-step="result"] h1 {
   }
   #hint {
     white-space: nowrap;
+  }
+}
+
+/* The two prompts lead into the same quiet interval. */
+main:is([data-step="spiral"], [data-step="painting"], [data-step="explore"]) {
+  gap: clamp(12px, 2.4vh, 24px);
+}
+main:is([data-step="spiral"], [data-step="painting"], [data-step="explore"]) #home {
+  width: clamp(60px, 10vh, 96px);
+}
+main:is([data-step="spiral"], [data-step="painting"], [data-step="explore"]) h1 {
+  font-size: clamp(32px, 3.4vw, 50px);
+  min-height: 0;
+  max-width: 17em;
+}
+#friend,
+#reflection {
+  text-wrap: pretty;
+}
+#friend {
+  gap: 20px;
+  text-wrap: balance;
+}
+#friend .key,
+#reflection .key {
+  margin-top: 10px;
+}
+body:has(main:is([data-step="spiral"], [data-step="painting"], [data-step="explore"])) {
+  padding-block: 28px;
+}
+main[data-step="painting"] {
+  gap: 12px;
+}
+main[data-step="painting"] #home {
+  width: 64px;
+}
+#gallery {
+  width: min(100%, 980px);
+  gap: clamp(12px, 2.1vh, 24px);
+}
+#gallery p {
+  font-size: clamp(18px, 1.85vw, 26px);
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+#canvas {
+  height: min(54svh, 65vw);
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+#painting {
+  display: block;
+  max-width: 100%;
+  max-height: min(54svh, 65vw);
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  box-shadow:
+    0 2px 3px #2712062b,
+    0 10px 22px -6px #27120633;
+}
+#watch {
+  display: flex;
+  width: min(320px, 90%);
+  gap: 16px;
+  align-items: center;
+}
+#seconds {
+  font:
+    700 24px ui-monospace,
+    monospace;
+  min-width: 2ch;
+  text-align: right;
+  letter-spacing: -0.05em;
+}
+#track {
+  height: 12px;
+  flex: 1;
+  border-radius: 9px;
+  background: #e6e4df;
+  overflow: hidden;
+  box-shadow: inset 0 2px 3px #0003;
+}
+#progress {
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(#ffb442, #fb8112);
+  box-shadow: inset 0 -1px #c66012;
+}
+#explore {
+  gap: 18px;
+}
+.thought {
+  font-size: clamp(18px, 1.6vw, 22px);
+  letter-spacing: -0.025em;
+  line-height: 1.32;
+  text-wrap: balance;
+  display: grid;
+  gap: 10px;
+}
+.thought strong {
+  display: block;
+  margin-top: 10px;
+}
+.note {
+  width: min(100%, 520px);
+}
+#idea {
+  display: block;
+  width: 100%;
+  min-height: 78px;
+  border-radius: 16px;
+  border: 1px solid #c7c5be;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  resize: vertical;
+  background: #faf9f6;
+  color: inherit;
+  box-shadow: inset 0 2px 4px #30240013;
+  padding: 14px 16px;
+}
+#idea:focus-visible {
+  outline: 3px solid #ffae43;
+  outline-offset: 2px;
+}
+.note-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px auto 4px;
+}
+.note-actions .key {
+  margin: 0;
+  font-size: 18px;
+  height: 52px;
+  width: min(62%, 205px);
+  --radius: 14px;
+  --travel: 6px;
+}
+.note-actions #copy {
+  width: min(34%, 108px);
+}
+.note-actions button:disabled {
+  cursor: default;
+  opacity: 0.65;
+  pointer-events: none;
+}
+#note-status:not(:empty) {
+  display: block;
+  margin-top: 12px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px 22px;
+  line-height: 1.4;
+  font-size: 16px;
+  text-wrap: balance;
+}
+main[data-step="explore"] #saved {
+  font-size: 16px;
+}
+main[data-step="explore"] .dial {
+  width: 48px;
+}
+main[data-step="explore"] #home {
+  width: 64px;
+}
+main[data-step="explore"] h1 {
+  font-size: clamp(32px, 3.2vw, 44px);
+  max-width: 16em;
+}
+@media (max-width: 650px) {
+  #explore {
+    gap: 16px;
+  }
+  #friend {
+    font-size: 19px;
+  }
+  #gallery {
+    gap: 20px;
+  }
+  main[data-step="painting"] #home {
+    width: 76px;
+  }
+  main:is([data-step="spiral"], [data-step="painting"], [data-step="explore"]) h1 {
+    max-width: 10.5em;
+  }
+  .links {
+    gap: 10px;
+  }
+  body:has(main[data-step="explore"]) {
+    padding-block: 25px;
+  }
+  #idea {
+    font-size: 16px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  main[data-step="painting"] #home {
+    width: 42px;
+    position: absolute;
+    left: 8px;
+    top: 0;
+  }
+  main[data-step="painting"] h1 {
+    font-size: 21px;
+    max-width: 65vw;
+  }
+  main[data-step="painting"],
+  #gallery {
+    gap: 6px;
+  }
+  #gallery p {
+    font-size: 15px;
+    max-width: 63vw;
+  }
+  #canvas {
+    height: 48svh;
+  }
+  #painting {
+    max-height: 48svh;
+  }
+  #seconds {
+    font-size: 18px;
+  }
+  body:has(main[data-step="painting"]) {
+    padding-block: 6px;
   }
 }

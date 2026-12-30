@@ -107,10 +107,19 @@ function screenStep(step, title, panel, focus = "prompt") {
   main.dataset.step = step;
   heading.textContent = title;
   heading.hidden = !title;
-  for (const name of ["answers", "exercise", "trivia", "choices", "scale"]) {
+  for (const name of [
+    "answers",
+    "exercise",
+    "trivia",
+    "choices",
+    "scale",
+    "friend",
+    "gallery",
+    "explore",
+  ]) {
     get(name).hidden = panel !== name;
   }
-  const end = step === "end" || step === "result";
+  const end = step === "end" || step === "explore";
   get("saved").hidden = !saved || !end;
   get("back").hidden = !end || !currentFact;
   get("reset").hidden = !end;
@@ -118,7 +127,7 @@ function screenStep(step, title, panel, focus = "prompt") {
   if (scrollY) scrollTo(0, 0);
   if (pinned) fitSun();
   get(focus).focus({ preventScroll: true });
-  restartEffects();
+  refreshScene();
 }
 function showFact() {
   if (!deck.length) deck = [...facts];
@@ -162,10 +171,16 @@ get("save").onclick = () => {
   saveFact(!saved);
 };
 get("next").onclick = get("back").onclick = choices;
-get("future").onclick = get("spiral").onclick = finish;
+get("future").onclick = finish;
+get("spiral").onclick = () => {
+  bounce();
+  screenStep("spiral", "try this for a second.", "friend");
+};
 get("reset").onclick = () => {
   saved = false;
   currentFact = null;
+  idea.value = "";
+  updateNote();
   returnSun();
   screenStep("intro", question, "answers", "yes");
   bounce();
@@ -199,7 +214,7 @@ get("choose").onclick = () => {
     to = Math.max(0, from - 30);
   get("reflection").hidden = false;
   get("choose").hidden = get("slider").hidden = true;
-  screenStep("result", "remember this.", "scale");
+  screenStep("result", "remember this:", "scale");
   const started = performance.now();
   function shrink(now) {
     if (main.dataset.step !== "result") return;
@@ -210,6 +225,180 @@ get("choose").onclick = () => {
   }
   requestAnimationFrame(shrink);
 };
+// Only public-domain paintings from The Met's American Wing.
+// https://www.metmuseum.org/hubs/open-access
+const paintings = [
+  [
+    10481,
+    "Heart of the Andes",
+    "Frederic Edwin Church",
+    "1859",
+    "a waterfall below a snow-covered peak in the Andes",
+  ],
+  [
+    10497,
+    "The Oxbow",
+    "Thomas Cole",
+    "1836",
+    "a bend in the Connecticut River, with a storm passing over the trees",
+  ],
+  [
+    11113,
+    "Cannon Rock",
+    "Winslow Homer",
+    "1895",
+    "white surf curling over dark rocks on the Maine coast",
+  ],
+  [11126, "Maine Coast", "Winslow Homer", "1896", "a wave breaking against a rocky shore"],
+  [
+    11310,
+    "Hudson River Scene",
+    "John Frederick Kensett",
+    "1857",
+    "warm light on a river between tree-covered hills",
+  ],
+  [
+    11322,
+    "Study of Beeches",
+    "John Frederick Kensett",
+    "1872",
+    "sunlight filtering through a stand of beech trees",
+  ],
+  [
+    11396,
+    "Stage Fort across Gloucester Harbor",
+    "Fitz Henry Lane",
+    "1862",
+    "boats in a still harbor in golden light",
+  ],
+  [
+    18447,
+    "Lake George",
+    "John William Casilear",
+    "1857",
+    "a wooded lakeshore and distant mountains reflected in the water",
+  ],
+];
+const videos = [
+  ["SZrTndD1H10", "how a bumblebee unlocks a flower", "3:49"],
+  ["JyqY64ovjfY", "a hummingbird in a wind tunnel", "3:26"],
+  ["t2oN1obkauc", "how a hummingbird’s tongue works", "1:08"],
+  ["Zxqg_um1TXI", "the fantastic fur of sea otters", "3:24"],
+  ["dxZdBPDNiF4", "what a sand dollar eats for breakfast", "4:23"],
+  ["QEzlsjAqADA", "why honeybees love hexagons", "3:59"],
+  ["-64U7WoBrqM", "why sloths are so slow", "5:15"],
+  ["YeSuQm7KfaE", "how geckos defy gravity", "4:30"],
+  ["XsFP8fpuQR4", "how fireflies make light", "5:05"],
+  ["5cVX3eq6NUQ", "how rainbows form", "2:45"],
+];
+let artDeck = [],
+  videoDeck = [];
+function draw(deck, items) {
+  if (!deck.length) deck.push(...items);
+  return deck.splice(Math.floor(Math.random() * deck.length), 1)[0];
+}
+
+const painting = get("painting");
+const focusMs = 10000;
+let watched = 0,
+  lastFrame = null,
+  focusFrame;
+function focusTick(now) {
+  if (main.dataset.step !== "painting" || document.hidden) return;
+  if (lastFrame !== null) watched += Math.max(0, now - lastFrame);
+  lastFrame = now;
+  const left = Math.max(0, focusMs - watched);
+  get("seconds").textContent = Math.ceil(left / 1000);
+  get("progress").style.transform = "scaleX(" + (1 - left / focusMs) + ")";
+  if (left > 0) focusFrame = requestAnimationFrame(focusTick);
+  else showExplore();
+}
+// A background tab doesn't count as time spent looking at the painting.
+function resumeFocus() {
+  cancelAnimationFrame(focusFrame);
+  lastFrame = null;
+  if (main.dataset.step === "painting" && !document.hidden && !painting.hidden) {
+    focusFrame = requestAnimationFrame(focusTick);
+  }
+}
+document.addEventListener("visibilitychange", resumeFocus);
+function showGallery() {
+  bounce();
+  watched = 0;
+  painting.hidden = get("retry").hidden = true;
+  get("watch").hidden = false;
+  get("seconds").textContent = "10";
+  get("progress").style.transform = "scaleX(0)";
+  screenStep("painting", "here’s what i want you to do:", "gallery");
+  const [id, title, artist, year, description] = draw(artDeck, paintings);
+  get("met").href = "https://www.metmuseum.org/art/collection/search/" + id;
+  get("met").textContent = title + " · " + artist + ", " + year + " · the met";
+  painting.alt = title + ", " + description;
+  painting.onload = () => {
+    painting.hidden = false;
+    resumeFocus();
+  };
+  painting.onerror = () => {
+    get("watch").hidden = true;
+    get("retry").hidden = false;
+    get("retry").focus();
+  };
+  painting.src = "./paintings/" + id + ".jpg";
+}
+get("look").onclick = get("pause").onclick = get("retry").onclick = showGallery;
+
+function showExplore() {
+  const [id, title, time] = draw(videoDeck, videos);
+  get("nature").href = "https://www.youtube.com/watch?v=" + id;
+  get("nature").textContent = title + " · youtube " + time;
+  screenStep("explore", "give that fast brain a new question.", "explore");
+}
+
+// Leave the note on the device. Share only the exact text the visitor entered.
+const idea = get("idea");
+const copyLabel = get("copy").querySelector("span");
+function updateNote() {
+  get("copy").disabled = get("notes").disabled = !idea.value.trim();
+  copyLabel.textContent = "copy";
+  get("note-status").textContent = "";
+}
+idea.oninput = updateNote;
+get("copy").onclick = async () => {
+  knock();
+  try {
+    await navigator.clipboard.writeText(idea.value);
+    copyLabel.textContent = "copied";
+  } catch {
+    idea.focus();
+    idea.select();
+    copyLabel.textContent = "selected";
+  }
+};
+get("notes").onclick = async () => {
+  knock();
+  const text = idea.value;
+  if (!text.trim()) return;
+  const status = get("note-status");
+  if (navigator.share) {
+    try {
+      status.textContent = "choose Notes in the share sheet";
+      await navigator.share({ text });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    } finally {
+      status.textContent = "";
+    }
+  }
+  const file = document.createElement("a");
+  file.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  file.download = "note.txt";
+  file.click();
+  setTimeout(() => URL.revokeObjectURL(file.href), 30000);
+  status.textContent = "sharing unavailable · downloading note.txt";
+};
+updateNote();
+
 // Apply the actual deadline even if the browser skipped a timer frame.
 let frame;
 function tick() {
@@ -262,7 +451,10 @@ function fitSun() {
   const y = clamp(pinned.y * innerHeight - size / 2, innerHeight - size);
   positionSun(x, y);
   // Keep text legible under a deliberately parked sun.
-  const coversText = [heading, ...main.querySelectorAll("p, .reading, .meter, #saved")].some((el) => {
+  const coversText = [
+    heading,
+    ...main.querySelectorAll("p, .reading, .meter, #saved, .links, #watch"),
+  ].some((el) => {
     const r = el.getBoundingClientRect();
     return r.width && x + size > r.left && x < r.right && y + size > r.top && y < r.bottom;
   });
@@ -348,7 +540,7 @@ sun.onpointerup = sun.onlostpointercapture = sun.onpointercancel = release;
 window.addEventListener("resize", () => {
   if (pinned) fitSun();
   if (main.dataset.step === "scale") updateScale();
-  if (background.childElementCount) restartEffects();
+  if (background.childElementCount) refreshScene();
 });
 window.addEventListener(
   "scroll",
@@ -364,7 +556,7 @@ const photos = [
   1666584, 30283107, 5035247, 18738835, 934066, 8056654, 17573471, 6785687, 32346150, 12020223,
 ];
 let pool = [];
-let lastWasWeather = false;
+
 let nextEffect;
 let cleanup;
 const random = (min, max) => min + Math.random() * (max - min);
@@ -454,7 +646,12 @@ function weather(type) {
     [{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.72 }, { opacity: 0 }],
     weatherMs,
   );
-  cleanup = setTimeout(clearBackground, weatherMs);
+  cleanup = setTimeout(() => {
+    clearBackground();
+    weatherActive = false;
+    scheduleWeather(random(15000, 26000));
+    schedulePhoto(true);
+  }, weatherMs);
 }
 function showPhoto(photo, name) {
   if (!photo.naturalWidth) return;
@@ -487,52 +684,70 @@ function clearBackground() {
   background.getAnimations().forEach((animation) => animation.cancel());
 }
 
-function scheduleEffect(first = false) {
-  const step = main.dataset.step;
-  if (document.hidden || effects.ariaPressed !== "true" || ["trivia", "choices", "end"].includes(step))
-    return;
-  const portrait = step === "scale" || step === "result";
-  const useWeather = !portrait && !lastWasWeather && Math.random() < 0.34;
-  const photo = new Image();
-  let name;
-  if (!useWeather) {
-    photo.alt = "";
-    if (portrait) {
-      if (!portraitsLeft.length) portraitsLeft = [...portraits];
-      [name] = portraitsLeft.splice(Math.floor(Math.random() * portraitsLeft.length), 1);
-      photo.src = "./art/" + name + ".webp";
-    } else {
-      if (!pool.length) pool = [...photos];
-      const [id] = pool.splice(Math.floor(Math.random() * pool.length), 1);
-      photo.src = "./photos/" + id + ".jpg";
+// Weather has its own clock. Moving between questions changes the photos,
+// but doesn't postpone the next shower or stop one already in progress.
+let weatherTimer;
+let weatherActive = false;
+function scheduleWeather(delay) {
+  weatherTimer = setTimeout(() => {
+    if (background.querySelector("img")) {
+      scheduleWeather(1000);
+      return;
     }
-  }
-  const delay = portrait
-    ? first
-      ? 600
-      : random(6100, 8000)
-    : step === "clicks"
-      ? first
-        ? random(3000, 5000)
-        : random(9500, 13000)
-      : random(13000, 17000);
-  nextEffect = setTimeout(async () => {
-    lastWasWeather = useWeather;
-    if (useWeather) weather(Math.random() < 0.5 ? "snow" : "rain");
-    else {
-      const token = nextEffect;
-      if (!photo.naturalWidth) await photo.decode().catch(() => {});
-      if (token !== nextEffect) return;
-      showPhoto(photo, name);
-    }
-    scheduleEffect();
+    weatherActive = true;
+    cancelPhoto();
+    weather(Math.random() < 0.5 ? "snow" : "rain");
   }, delay);
 }
-function restartEffects() {
+function cancelPhoto() {
   clearTimeout(nextEffect);
   nextEffect = null;
+}
+function schedulePhoto(first = false) {
+  if (weatherActive || document.hidden || effects.ariaPressed !== "true") return;
+  const step = main.dataset.step;
+  const portrait = step === "scale" || step === "result";
+  // Keep other images out of the way while reading or looking at the painting.
+  if (!portrait && !["intro", "again", "clicks"].includes(step)) return;
+  const photo = new Image();
+  photo.alt = "";
+  let name;
+  if (portrait) {
+    name = draw(portraitsLeft, portraits);
+    photo.src = "./art/" + name + ".webp";
+  } else {
+    photo.src = "./photos/" + draw(pool, photos) + ".jpg";
+  }
+  let delay = random(13000, 17000);
+  if (portrait) delay = first ? 600 : random(6100, 8000);
+  if (step === "clicks") delay = first ? random(3000, 5000) : random(9500, 13000);
+  nextEffect = setTimeout(async () => {
+    const token = nextEffect;
+    if (!photo.naturalWidth) await photo.decode().catch(() => {});
+    if (token !== nextEffect) return;
+    showPhoto(photo, name);
+    schedulePhoto();
+  }, delay);
+}
+function refreshScene() {
+  cancelPhoto();
+  if (weatherActive) {
+    const label = background.querySelector("strong");
+    if (label && !place(label)) label.remove();
+    return;
+  }
   clearBackground();
-  scheduleEffect(true);
+  schedulePhoto(true);
+}
+function restartEffects() {
+  clearTimeout(weatherTimer);
+  cancelPhoto();
+  clearBackground();
+  weatherActive = false;
+  if (document.hidden || effects.ariaPressed !== "true") return;
+  const firstWeather = Math.random() < 0.34;
+  scheduleWeather(firstWeather ? random(13000, 17000) : random(20000, 30000));
+  if (!firstWeather || main.dataset.step !== "intro") schedulePhoto(true);
 }
 function enableEffects(enabled) {
   effects.ariaPressed = String(enabled);
