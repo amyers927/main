@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>are you having a panic attack?</title>
+    <link rel="icon" href="./sun.webp" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./page.js"></script>
+  </head>
+  <body>
+    <div id="background" aria-hidden="true"></div>
+    <aside>
+      <button id="effects" class="dial" aria-label="Background effects" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 4Q11.3 12 18 13Q11.2 14.1 10 22Q8.8 14.1 2 13Q8.7 12 10 4Z" fill="currentColor" />
+          <path d="M19 2V8M16 5H22" />
+          <path class="off" d="M3 3L21 21" />
+        </svg>
+      </button>
+      <button id="sound" class="dial" aria-label="Click sounds" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor" />
+          <path class="on" d="M16 9Q18.5 12 16 15M19 6Q24 12 19 18" />
+          <path class="off" d="M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5" />
+        </svg>
+      </button>
+    </aside>
+    <main>
+      <div id="sun" aria-hidden="true">
+        <div class="float">
+          <div class="body">
+            <div class="face">
+              <svg viewBox="0 0 100 100">
+                <g class="eyes">
+                  <ellipse cx="40" cy="43" rx="3.2" ry="6.25" />
+                  <ellipse cx="60" cy="43" rx="3.2" ry="6.25" />
+                </g>
+                <path class="closed" d="M35 45Q40 50 45 45M55 45Q60 50 65 45" />
+                <path d="M34 55C40 69 60 69 66 55" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h1 aria-live="polite">are you having a panic attack?</h1>
+      <div id="answers">
+        <button class="key" id="yes">
+          <span><i></i>yes</span>
+        </button>
+        <button class="key" id="no">
+          <span><i></i>no</span>
+        </button>
+      </div>
+      <div id="exercise" hidden>
+        <button class="key" id="press" aria-label="Click" aria-disabled="false">
+          <span>
+            <svg viewBox="0 0 32 32" aria-hidden="true" class="hand" shape-rendering="crispEdges">
+              <path
+                fill="#191816"
+                d="M9 2H14V4H16V10H20V11H24V13H28V15H30V24H28V27H26V31H11V28H9V26H7V23H5V21H3V18H1V14H3V13H6V14H8V4H9Z"
+              />
+              <path
+                fill="white"
+                d="M10 4H14V18H16V12H18V18H20V13H22V19H24V15H27V17H28V23H26V26H24V29H13V27H11V25H9V22H7V20H5V18H3V15H6V16H8V19H10Z"
+              />
+              <path fill="#dedede" d="M26 16H28V23H26V26H24V29H22V26H24V23H26Z" />
+            </svg>
+            <span id="timer" aria-hidden="true" hidden></span>
+          </span>
+        </button>
+        <div class="meter">
+          <div id="lights" aria-hidden="true"></div>
+          <output>0 / 10</output>
+        </div>
+      </div>
+      <button class="dial" id="reset" aria-label="Start over" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10a8 8 0 1 1 1.4 7M4 4V10H10" />
+        </svg>
+      </button>
+    </main>
+  </body>
+</html>
