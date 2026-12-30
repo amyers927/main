@@ -7,8 +7,8 @@
     <meta name="referrer" content="no-referrer" />
     <title>are you having a panic attack?</title>
     <link rel="icon" href="./sun.webp" />
-    <link rel="stylesheet" href="./style.css?v=3" />
-    <script defer src="./page.js?v=4"></script>
+    <link rel="stylesheet" href="./style.css?v=5" />
+    <script defer src="./page.js?v=5"></script>
     <link rel="stylesheet" href="./future.css" />
     <script defer src="./future.js"></script>
   </head>
@@ -33,6 +33,20 @@
     </aside>
     <main data-step="intro">
       <div id="home">
+        <p id="cue" aria-live="polite" hidden>
+          while you click, i need you to try to <em>feel</em> the images that flash on the screen.
+          breathe and think about what each image makes you feel.
+          <svg
+            viewBox="0 0 42 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M2 7Q10 25 39 24M31 16L39 24L29 30" />
+          </svg>
+        </p>
         <div id="sun" aria-hidden="true">
           <span id="hint"
             >drag me around
@@ -200,20 +214,27 @@
           <button class="key compact orange" id="look"><span>continue</span></button>
         </div>
       </section>
-      <section id="friend" hidden>
+      <section id="friend" tabindex="-1" aria-label="just spiraling?" hidden>
+        <img
+          id="scribble"
+          src="./art/scribble.webp"
+          alt="A tangle of charcoal and orange crayon lines"
+          draggable="false"
+        />
         <p>
           imagine typing out every thought you’ve had in the last few minutes, exactly as it came to you,
           and sending it to a friend.
         </p>
         <p>
           <strong
-            >if they read it back to you, would each thought follow from the last? where did you make a
-            leap?</strong
+            >if they read it back to you, would each thought follow from the last? what would they
+            say?</strong
           >
         </p>
         <p>
-          you don’t have to follow that thought all the way to the end. let’s give your brain something
-          else to do for a minute.
+          you don’t have to follow that thought all the way to the end, but here’s the point: if your
+          friend texted you that, you would be worried about them. you would do everything you could to
+          help them relax and feel better, and you would know that they weren’t making any sense.
         </p>
         <button class="key compact orange" id="pause"><span>continue</span></button>
       </section>
@@ -230,13 +251,13 @@
         <div class="thought">
           <p>
             it’s hard having a powerful brain that runs in ten directions at once. a face flashes by. a
-            moment comes back. suddenly you can hear exactly how somebody said one word.
+            moment comes back. maybe you can remember exactly how somebody said one word.
           </p>
           <p>
             if your brain wants to investigate something at the speed of light, let’s give it a different
-            mystery. no pressure to do anything big or creative.
-            <strong>what’s something you could get curious about that won’t hurt you?</strong>
+            project.
           </p>
+          <p><strong>what’s something you could get curious about that won’t hurt you?</strong></p>
         </div>
         <div class="note">
           <textarea

@@ -470,7 +470,54 @@ main:not([data-step="intro"]) #hint,
 #sun.pinned #hint {
   display: none;
 }
-h1:focus {
+#cue {
+  position: absolute;
+  z-index: 2;
+  width: min(82vw, 410px);
+  top: calc(100% + 24px);
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.26;
+  text-wrap: balance;
+}
+#cue em {
+  text-decoration: underline wavy #ff8b0e;
+  text-underline-offset: 3px;
+}
+#home:has(.pinned) #cue svg,
+#cue svg,
+body:has(#effects[aria-pressed="false"]) #cue {
+  display: none;
+}
+@media (min-width: 820px) {
+  main[data-step="clicks"] #home {
+    position: relative;
+  }
+  #cue {
+    width: min(28vw, 335px);
+    left: auto;
+    right: calc(100% + 60px);
+    top: 50%;
+    transform: translateY(-50%) rotate(-5deg);
+  }
+  #cue svg {
+    display: block;
+    position: absolute;
+    top: 40%;
+    left: 100%;
+    width: 42px;
+  }
+}
+@media (max-width: 819px) {
+  body:has(main[data-step="clicks"]) {
+    padding-block: 60px 115px;
+  }
+}
+h1:focus,
+#friend:focus {
   outline: none;
 }
 main > :not(#home) {
@@ -873,7 +920,7 @@ main[data-step="result"] h1 {
   }
 }
 
-/* The two prompts lead into the same quiet interval. */
+/* Reflection, painting and notes */
 main:is([data-step="spiral"], [data-step="painting"], [data-step="explore"]) {
   gap: clamp(12px, 2.4vh, 24px);
 }
@@ -890,8 +937,17 @@ main:is([data-step="spiral"], [data-step="painting"], [data-step="explore"]) h1 
   text-wrap: pretty;
 }
 #friend {
-  gap: 20px;
+  gap: clamp(14px, 2vh, 20px);
+  font-size: clamp(19px, 1.8vw, 22px);
+}
+#friend p {
   text-wrap: balance;
+}
+#scribble {
+  width: min(88%, 420px);
+  height: clamp(85px, 16svh, 155px);
+  object-fit: contain;
+  user-select: none;
 }
 #friend .key,
 #reflection .key {
@@ -971,10 +1027,6 @@ main[data-step="painting"] #home {
   text-wrap: balance;
   display: grid;
   gap: 10px;
-}
-.thought strong {
-  display: block;
-  margin-top: 10px;
 }
 .note {
   width: min(100%, 520px);

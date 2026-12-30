@@ -73,6 +73,9 @@ function startRound(index) {
   readyAt = count = 0;
   changing = false;
   heading.textContent = prompts[round];
+  get("cue").hidden = round !== 1;
+  if (pinned) fitSun();
+  if (round === 1 && background.querySelector("img, strong")) refreshScene();
   lock(false);
   showCount();
 }
@@ -175,7 +178,7 @@ get("save").onclick = () => {
 get("next").onclick = get("back").onclick = choices;
 get("spiral").onclick = () => {
   bounce();
-  screenStep("spiral", "try this for a second.", "friend");
+  screenStep("spiral", "", "friend", "friend");
 };
 get("reset").onclick = () => {
   saved = false;
@@ -352,7 +355,7 @@ function showExplore() {
   const [id, title, time] = draw(videoDeck, videos);
   get("nature").href = "https://www.youtube.com/watch?v=" + id;
   get("nature").textContent = title + " · youtube " + time;
-  screenStep("explore", "give that fast brain a new question.", "explore");
+  screenStep("explore", "use your brain to focus on something else", "explore");
 }
 
 // Leave the note on the device. Share only the exact text the visitor entered.
@@ -587,6 +590,7 @@ const photoMs = 5000,
 function place(node, creditHeight = 0) {
   const zones = [
     sun,
+    get("cue"),
     heading,
     document.querySelector("aside"),
     ...main.querySelectorAll(":scope > :not(#home):not(h1)"),
@@ -715,8 +719,8 @@ function schedulePhoto(first = false) {
   const step = main.dataset.step;
   const mystical = step === "shake" || step === "fortune";
   const portrait = step === "scale" || step === "result";
-  // Keep other images out of the way while reading or looking at the painting.
-  if (!portrait && !mystical && !["intro", "again", "clicks"].includes(step)) return;
+  const sensory = ["intro", "again", "clicks", "spiral", "explore"].includes(step);
+  if (!portrait && !mystical && !sensory) return;
   const photo = new Image();
   photo.alt = "";
   let name;
@@ -732,6 +736,7 @@ function schedulePhoto(first = false) {
   if (mystical) delay = first ? 350 : random(3500, 5000);
   if (portrait) delay = first ? 600 : random(6100, 8000);
   if (step === "clicks") delay = first ? random(3000, 5000) : random(9500, 13000);
+  if (first && (step === "spiral" || step === "explore")) delay = random(3000, 5000);
   nextEffect = setTimeout(async () => {
     const token = nextEffect;
     if (!photo.naturalWidth) await photo.decode().catch(() => {});
