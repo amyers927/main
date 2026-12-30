@@ -7,11 +7,11 @@
     <meta name="referrer" content="no-referrer" />
     <title>are you having a panic attack?</title>
     <link rel="icon" href="./sun.webp" />
-    <link rel="stylesheet" href="./style.css" />
-    <script defer src="./page.js"></script>
+    <link rel="stylesheet" href="./style.css?v=2" />
+    <script defer src="./page.js?v=2"></script>
   </head>
   <body>
-    <div id="background" aria-hidden="true"></div>
+    <div id="background"></div>
     <aside>
       <button id="effects" class="dial" aria-label="Background effects" aria-pressed="true">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -28,24 +28,41 @@
         </svg>
       </button>
     </aside>
-    <main>
-      <div id="sun" aria-hidden="true">
-        <div class="float">
-          <div class="body">
-            <div class="face">
-              <svg viewBox="0 0 100 100">
-                <g class="eyes">
-                  <ellipse cx="40" cy="43" rx="3.2" ry="6.25" />
-                  <ellipse cx="60" cy="43" rx="3.2" ry="6.25" />
-                </g>
-                <path class="closed" d="M35 45Q40 50 45 45M55 45Q60 50 65 45" />
-                <path d="M34 55C40 69 60 69 66 55" />
-              </svg>
+    <main data-step="intro">
+      <div id="home">
+        <div id="sun" aria-hidden="true">
+          <span id="hint"
+            >drag me around
+            <svg
+              width="29"
+              height="25"
+              viewBox="0 0 29 25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M1 1Q28 -1 24 22M18 17L24 23L28 16" />
+            </svg>
+          </span>
+          <div class="float">
+            <div class="body">
+              <div class="face">
+                <svg viewBox="0 0 100 100">
+                  <g class="eyes">
+                    <ellipse cx="40" cy="43" rx="3.2" ry="6.25" />
+                    <ellipse cx="60" cy="43" rx="3.2" ry="6.25" />
+                  </g>
+                  <path class="closed" d="M35 45Q40 50 45 45M55 45Q60 50 65 45" />
+                  <path d="M34 55C40 69 60 69 66 55" />
+                </svg>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <h1 aria-live="polite">are you having a panic attack?</h1>
+      <h1 id="prompt" tabindex="-1" aria-live="polite">are you having a panic attack?</h1>
       <div id="answers">
         <button class="key" id="yes">
           <span><i></i>yes</span>
@@ -76,11 +93,66 @@
           <output>0 / 10</output>
         </div>
       </div>
-      <button class="dial" id="reset" aria-label="Start over" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 10a8 8 0 1 1 1.4 7M4 4V10H10" />
-        </svg>
-      </button>
+      <section id="trivia" hidden>
+        <p id="fact"></p>
+        <a id="source" rel="noopener noreferrer" target="_blank"></a>
+        <button id="save" class="key compact" aria-pressed="false">
+          <span>save this fact for the end</span>
+        </button>
+        <button id="next" class="key orange compact"><span>continue</span></button>
+      </section>
+      <section id="choices" hidden>
+        <button class="key compact" id="past"><span>replaying the past for clues?</span></button>
+        <button class="key compact" id="future"><span>worried about the future?</span></button>
+        <button class="key compact" id="spiral"><span>just spiraling?</span></button>
+      </section>
+      <section id="scale" hidden>
+        <div class="reading">
+          <img src="./art/brain.webp" id="brain" alt="" draggable="false" />
+          <output for="level" id="number">50</output>
+        </div>
+        <div id="slider">
+          <div class="rail">
+            <input
+              id="level"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              step="1"
+              aria-labelledby="prompt"
+            />
+            <div class="knob"></div>
+          </div>
+          <div class="ticks" aria-hidden="true"><span>0</span><span>100</span></div>
+        </div>
+        <button class="key compact orange" id="choose"><span>continue</span></button>
+        <div id="reflection" hidden>
+          <p>your intelligence didn’t change. the page just moved a number.</p>
+          <p>
+            <b>just because you’re anxious about something doesn’t make it more true.</b> your brain can
+            turn “what if that was a sign?” into “i knew it all along.” you can remember exactly what
+            someone said and still be unsure what they meant.
+          </p>
+          <p class="study">
+            in
+            <a href="https://pubmed.ncbi.nlm.nih.gov/17201568/" target="_blank" rel="noopener noreferrer"
+              >a review of 172 studies</a
+            >, people with anxiety tended to pay more attention to possible threats.
+          </p>
+        </div>
+      </section>
+      <a id="saved" target="_blank" rel="noopener noreferrer" hidden></a>
+      <div class="actions">
+        <button class="dial" id="back" aria-label="Back to choices" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7" /></svg>
+        </button>
+        <button class="dial" id="reset" aria-label="Start over" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10a8 8 0 1 1 1.4 7M4 4V10H10" />
+          </svg>
+        </button>
+      </div>
     </main>
   </body>
 </html>
