@@ -192,15 +192,7 @@ function Home() {
   return (
     <>
       {import.meta.env.PROD && <RetroPopups />}
-      <div
-        className="min-h-dvh flex items-start justify-center pt-16 px-4"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.75), rgba(255,255,255,0.75)), url('/images/hank.png')",
-          backgroundRepeat: "repeat, repeat",
-          backgroundSize: "auto, 300px auto",
-        }}
-      >
+      <div className="min-h-dvh flex items-start justify-center pt-16 px-4 bg-white">
         <div
           className={[
             "w-full rounded-[22px] overflow-hidden border border-black/10 bg-white/80 backdrop-blur-md shadow-[0_18px_50px_rgba(0,0,0,0.22)]",
@@ -252,16 +244,7 @@ function Home() {
                     <p>
                       In my free time, I enjoy filling out the New York Times crossword (Friday and Saturday only, please!),
                       reading Robert Caro&apos;s &quot;The Years of Lyndon Johnson&quot; series, and relaxing at the Jersey Shore with my best friends.
-                      The background image of this website is my lovely girlfriend, Hank, whose work can be seen at{" "}
-                      <a
-                        href="https://hanky.info"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="underline font-semibold text-[#7a001f]"
-                      >
-                        hanky.info
-                      </a>
-                      . I&apos;d also like to extend, very warmly, my gratitude, to Robert Fidler, who helped me build this
+                      I&apos;d also like to extend, very warmly, my gratitude, to Robert Fidler, who helped me build this
                       site (and who&apos;s always challenging me to think harder about things). His work can be seen at{" "}
                       <a
                         href="https://bobbyfidz.tech"
