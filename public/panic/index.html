@@ -33,12 +33,14 @@
       content="A pixelated hand reaches for a smiling orange sun in a blue sky full of sparkles and clouds."
     />
     <link rel="icon" href="./sun.webp" />
-    <link rel="stylesheet" href="./style.css?v=8" />
-    <script defer src="./page.js?v=8"></script>
+    <link rel="stylesheet" href="./style.css?v=9" />
+    <script defer src="./page.js?v=9"></script>
     <link rel="stylesheet" href="./future.css" />
     <script defer src="./future.js"></script>
     <link rel="stylesheet" href="./spiral.css" />
     <script defer src="./spiral.js"></script>
+    <link rel="stylesheet" href="./scratch.css" />
+    <script defer src="./scratch.js"></script>
   </head>
   <body>
     <div id="background"></div>
@@ -228,6 +230,7 @@
           </div>
           <div class="ticks" aria-hidden="true"><span>0</span><span>100</span></div>
         </div>
+        <p id="kind" role="status" hidden>okay, that’s not true. be nicer to yourself please</p>
         <button class="key compact orange" id="choose"><span>continue</span></button>
         <div id="reflection" hidden>
           <p><strong>just because you’re anxious about something doesn’t make it more true.</strong></p>
@@ -348,6 +351,39 @@
           <a id="nature" target="_blank" rel="noopener noreferrer"></a>
           <a id="met" target="_blank" rel="noopener noreferrer"></a>
         </div>
+      </section>
+      <section id="scratch" hidden>
+        <div id="ticket">
+          <img id="place-photo" alt="" draggable="false" hidden />
+          <button
+            id="foil"
+            aria-label="Scratch the silver coating by dragging, or press Space or Enter to clear a strip"
+          >
+            <canvas width="960" height="600" aria-hidden="true"></canvas>
+            <span id="coin" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="currentColor">
+                <ellipse cx="36" cy="40" rx="4" ry="8" />
+                <ellipse cx="64" cy="40" rx="4" ry="8" />
+                <path
+                  d="M28 55Q50 82 72 55"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="5"
+                  fill="none"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+        <div id="sniff" hidden>
+          <p aria-live="polite" id="scent"></p>
+          <div id="sniff-time" role="timer" aria-label="Seconds remaining">
+            <span>15</span>
+            <div><i></i></div>
+          </div>
+          <button class="key compact orange" id="sniff-next" hidden><span>continue</span></button>
+        </div>
+        <button class="key compact" id="new-place" hidden><span>try again</span></button>
       </section>
       <a id="saved" target="_blank" rel="noopener noreferrer" hidden></a>
       <div class="actions">

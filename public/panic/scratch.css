@@ -1,0 +1,228 @@
+#kind {
+  position: absolute;
+  top: calc(100% + 21px);
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  transform: rotate(-2deg);
+  width: 100%;
+}
+main[data-step="result"] #kind {
+  position: static;
+  margin-block: 5px;
+}
+body:has(main[data-step="scratch"]) {
+  -webkit-user-select: none;
+  user-select: none;
+  padding-block: 30px;
+}
+main[data-step="scratch"] {
+  gap: clamp(14px, 2.7svh, 32px);
+}
+main[data-step="scratch"] #home {
+  width: clamp(64px, 10svh, 98px);
+}
+main[data-step="scratch"] h1 {
+  min-height: 0;
+  font-size: clamp(35px, 5vw, 60px);
+}
+#scratch {
+  width: min(100%, 610px, 71svh);
+  gap: clamp(20px, 3svh, 30px);
+}
+#ticket {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8/5;
+  border-radius: clamp(17px, 2.3vw, 28px);
+  background: #ddd;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 5px #d8d9d8,
+    0 4px 0 4px #aaabae,
+    0 12px 17px -5px #21212959;
+}
+#ticket::after {
+  content: "";
+  border-radius: inherit;
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 1px 3px 1px #23294745,
+    inset 0 -1px 4px #fff9;
+  pointer-events: none;
+}
+#place-photo,
+#foil,
+#foil canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+#foil {
+  overflow: hidden;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#foil canvas {
+  pointer-events: none;
+}
+#foil::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(115deg, transparent 36%, #fff7 49%, #fffa 50%, transparent 61%);
+  pointer-events: none;
+  transform: translateX(-100%);
+}
+#coin {
+  width: 18%;
+  position: absolute;
+  z-index: 2;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -15deg;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #fff1ac, #ffa128 45%, #ffbd3c 65%, #ff9927);
+  box-shadow:
+    inset 0 2px 1px #fff8dd,
+    inset 0 -2px 1px #b85504,
+    0 1px #b76008,
+    0 3px #f29b0f,
+    0 5px #ad5409,
+    0 9px 12px #25140469;
+  color: #91430c;
+  pointer-events: none;
+  transition: scale 0.1s ease;
+}
+#coin svg {
+  width: 85%;
+  margin-top: 7.5%;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 2px 2px #a24505ad,
+    0 2px 1px #fff9bd;
+  filter: drop-shadow(0 1px 0 #ffde86);
+}
+#coin::before,
+#coin::after {
+  content: "";
+  position: absolute;
+  width: 33%;
+  height: 33%;
+  top: 34%;
+  clip-path: polygon(0 50%, 48% 0, 61% 13%, 34% 41%, 100% 41%, 100% 59%, 34% 59%, 61% 87%, 48% 100%);
+  background: #24202e;
+}
+#coin::before {
+  left: -60%;
+  rotate: 15deg;
+  top: 9%;
+}
+#coin::after {
+  right: -60%;
+  rotate: 195deg;
+  top: 59%;
+}
+#foil.scraping {
+  cursor: grabbing;
+}
+#foil.scraping #coin {
+  scale: 0.83;
+  rotate: 9deg;
+}
+#foil.started #coin::before,
+#foil.started #coin::after,
+#foil.strips #coin {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(#effects[aria-pressed="true"]) #foil:not(.started, .strips)::before {
+    animation: sheen 4s infinite;
+  }
+  @keyframes sheen {
+    45%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+#sniff {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: 100%;
+}
+#scent {
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+#sniff-time {
+  width: min(310px, 86%);
+  height: 64px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+#sniff-time span {
+  font:
+    700 23px ui-monospace,
+    monospace;
+  min-width: 2ch;
+  text-align: right;
+}
+#sniff-time div {
+  flex: 1;
+  background: #e6e4df;
+  border-radius: 9px;
+  height: 13px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 3px #0003;
+}
+#sniff-time i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(#ffb442, #fb8112);
+  box-shadow: inset 0 -1px #c66012;
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  main[data-step="scratch"] #home {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 48px;
+  }
+  main[data-step="scratch"] h1 {
+    font-size: 27px;
+  }
+  main[data-step="scratch"],
+  #scratch,
+  #sniff {
+    gap: 11px;
+  }
+  #scent {
+    font-size: 17px;
+  }
+  #sniff-time,
+  #sniff-next {
+    height: 46px;
+  }
+  body:has(main[data-step="scratch"]) {
+    padding-block: 16px;
+  }
+}

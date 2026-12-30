@@ -75,7 +75,8 @@ function startRound(index) {
   heading.textContent = prompts[round];
   get("cue").hidden = round !== 1;
   if (pinned) fitSun();
-  if (round === 1 && background.querySelector("img, strong")) refreshScene();
+  // Keep the current photo for its full five seconds when the cue appears.
+  repositionDecoration();
   lock(false);
   showCount();
 }
@@ -122,6 +123,7 @@ function screenStep(step, title, panel, focus = "prompt") {
     "cleanup",
     "gallery",
     "explore",
+    "scratch",
   ]) {
     get(name).hidden = panel !== name;
   }
@@ -176,12 +178,17 @@ get("save").onclick = () => {
   knock();
   saveFact(!saved);
 };
-get("next").onclick = get("back").onclick = choices;
+get("next").onclick = choices;
+get("back").onclick = () => startScratch(choices);
 get("spiral").onclick = () => {
   bounce();
   screenStep("spiral", "your brain is like this right now:", "friend");
 };
 get("reset").onclick = () => {
+  if (main.dataset.step === "explore") startScratch(resetQuiz);
+  else resetQuiz();
+};
+function resetQuiz() {
   saved = false;
   currentFact = null;
   idea.value = "";
@@ -189,7 +196,7 @@ get("reset").onclick = () => {
   returnSun();
   screenStep("intro", question, "answers", "yes");
   bounce();
-};
+}
 
 let notch;
 function updateScale() {
@@ -199,6 +206,11 @@ function updateScale() {
   rail.style.setProperty("--position", value + "%");
   rail.style.setProperty("--offset", (travel * value) / 100 + "px");
   get("number").value = value;
+  const kind = get("kind");
+  if (kind.hidden && value < 30) {
+    kind.hidden = false;
+    repositionDecoration();
+  } else if (value >= 30) kind.hidden = true;
   const next = Math.floor(value / 5);
   if (next !== notch && notch !== undefined) knock();
   notch = next;
@@ -208,6 +220,7 @@ get("past").onclick = () => {
   bounce();
   get("reflection").hidden = true;
   get("choose").hidden = get("slider").hidden = false;
+  get("kind").hidden = true;
   range.value = 50;
   notch = undefined;
   screenStep("scale", "how smart are you?", "scale");
@@ -592,6 +605,7 @@ function place(node, creditHeight = 0) {
   const zones = [
     sun,
     get("cue"),
+    get("kind"),
     heading,
     document.querySelector("aside"),
     ...main.querySelectorAll(":scope > :not(#home):not(h1)"),
@@ -703,7 +717,7 @@ let weatherActive = false;
 function scheduleWeather(delay) {
   weatherTimer = setTimeout(() => {
     if (background.querySelector("img")) {
-      scheduleWeather(1000);
+      scheduleWeather(200);
       return;
     }
     weatherActive = true;
@@ -720,7 +734,8 @@ function schedulePhoto(first = false) {
   const step = main.dataset.step;
   const mystical = step === "shake" || step === "fortune";
   const portrait = step === "scale" || step === "result";
-  const sensory = ["intro", "again", "clicks", "spiral", "explore"].includes(step);
+  const clicking = step === "clicks" || step === "cleanup";
+  const sensory = clicking || ["intro", "again", "spiral", "explore"].includes(step);
   if (!portrait && !mystical && !sensory) return;
   const photo = new Image();
   photo.alt = "";
@@ -733,24 +748,27 @@ function schedulePhoto(first = false) {
   } else {
     photo.src = "./photos/" + draw(pool, photos) + ".jpg";
   }
-  let delay = random(13000, 17000);
-  if (mystical) delay = first ? 350 : random(3500, 5000);
-  if (portrait) delay = first ? 600 : random(6100, 8000);
-  if (step === "clicks") delay = first ? random(3000, 5000) : random(9500, 13000);
-  if (first && (step === "spiral" || step === "explore")) delay = random(3000, 5000);
+  const duration = mystical ? 2900 : photoMs;
+  // Schedule from the previous photo's start, with a short gap after it fades.
+  const gap = clicking || mystical ? random(400, 950) : random(1100, 2600);
+  const initial = clicking || mystical || portrait ? 450 : random(1400, 2500);
+  const delay = first ? initial : duration + gap;
   nextEffect = setTimeout(async () => {
     const token = nextEffect;
     if (!photo.naturalWidth) await photo.decode().catch(() => {});
     if (token !== nextEffect) return;
-    showPhoto(photo, name, mystical ? 2900 : photoMs);
+    showPhoto(photo, name, duration);
     schedulePhoto();
   }, delay);
+}
+function repositionDecoration() {
+  const decoration = background.querySelector("img, strong");
+  if (decoration && !place(decoration)) decoration.remove();
 }
 function refreshScene() {
   cancelPhoto();
   if (weatherActive) {
-    const label = background.querySelector("strong");
-    if (label && !place(label)) label.remove();
+    repositionDecoration();
     return;
   }
   clearBackground();
@@ -764,7 +782,7 @@ function restartEffects() {
   if (document.hidden || effects.ariaPressed !== "true") return;
   const firstWeather = Math.random() < 0.34;
   scheduleWeather(firstWeather ? random(13000, 17000) : random(20000, 30000));
-  if (!firstWeather || main.dataset.step !== "intro") schedulePhoto(true);
+  schedulePhoto(true);
 }
 function enableEffects(enabled) {
   effects.ariaPressed = String(enabled);
