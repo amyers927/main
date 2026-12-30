@@ -33,10 +33,12 @@
       content="A pixelated hand reaches for a smiling orange sun in a blue sky full of sparkles and clouds."
     />
     <link rel="icon" href="./sun.webp" />
-    <link rel="stylesheet" href="./style.css?v=5" />
-    <script defer src="./page.js?v=5"></script>
+    <link rel="stylesheet" href="./style.css?v=8" />
+    <script defer src="./page.js?v=8"></script>
     <link rel="stylesheet" href="./future.css" />
     <script defer src="./future.js"></script>
+    <link rel="stylesheet" href="./spiral.css" />
+    <script defer src="./spiral.js"></script>
   </head>
   <body>
     <div id="background"></div>
@@ -240,13 +242,16 @@
           <button class="key compact orange" id="look"><span>continue</span></button>
         </div>
       </section>
-      <section id="friend" tabindex="-1" aria-label="just spiraling?" hidden>
-        <img
-          id="scribble"
-          src="./art/scribble.webp"
-          alt="A tangle of charcoal and orange crayon lines"
-          draggable="false"
-        />
+      <section id="friend" hidden>
+        <div class="mind">
+          <img src="./art/pink-brain.webp" alt="A glossy pink brain" draggable="false" />
+          <div class="outbursts" aria-hidden="true">
+            <img src="./art/spiral-1.webp" alt="" />
+            <img src="./art/spiral-2.webp" alt="" />
+            <img src="./art/spiral-3.webp" alt="" />
+            <img src="./art/spiral-4.webp" alt="" />
+          </div>
+        </div>
         <p>
           imagine typing out every thought you’ve had in the last few minutes, exactly as it came to you,
           and sending it to a friend.
@@ -263,6 +268,43 @@
           help them relax and feel better, and you would know that they weren’t making any sense.
         </p>
         <button class="key compact orange" id="pause"><span>continue</span></button>
+      </section>
+      <section id="cleanup" hidden>
+        <div id="wash">
+          <div class="mind">
+            <img
+              src="./art/pink-brain.webp"
+              alt="A brain covered in dark muck"
+              id="pink"
+              draggable="false"
+            />
+            <div id="muck" aria-hidden="true"></div>
+            <svg id="grin" viewBox="0 0 300 200" aria-hidden="true">
+              <g fill="#401122">
+                <ellipse cx="107" cy="89" rx="7" ry="14" />
+                <ellipse cx="193" cy="89" rx="7" ry="14" />
+                <path
+                  d="M118 113 C132 140 168 140 182 113"
+                  fill="none"
+                  stroke="#401122"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                />
+              </g>
+              <g fill="#e92955" opacity=".58">
+                <ellipse cx="89" cy="111" rx="13" ry="6" />
+                <ellipse cx="211" cy="111" rx="13" ry="6" />
+              </g>
+            </svg>
+          </div>
+          <div id="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div id="wash-meter" role="progressbar" aria-label="Brain cleanup" aria-valuenow="0">
+          <div><i></i></div>
+          <span>0 / 100</span>
+        </div>
+        <button class="key orange" id="stop"><span>stop thinking</span></button>
+        <button class="key orange" id="washed" hidden><span>continue</span></button>
       </section>
       <section id="gallery" hidden>
         <p>i want you to focus on this image for ten full seconds.</p>

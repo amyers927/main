@@ -1,0 +1,294 @@
+/* Keep the outbursts in one frame, with the reflection always readable. */
+main[data-step="spiral"] {
+  gap: 12px;
+}
+main[data-step="spiral"] #home {
+  width: clamp(56px, 8svh, 80px);
+}
+#friend {
+  gap: clamp(12px, 1.8svh, 20px);
+  max-width: 630px;
+}
+.mind {
+  aspect-ratio: 3/2;
+  position: relative;
+  width: 100%;
+}
+#friend .mind {
+  width: min(70vw, 30svh, 290px);
+}
+.mind > img,
+.outbursts,
+.outbursts img,
+#muck,
+#grin,
+#sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.outbursts img {
+  opacity: 0;
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(#effects[aria-pressed="true"]) .outbursts img {
+    animation: outburst 10s infinite;
+    animation-delay: 1.1s;
+  }
+  body:has(#effects[aria-pressed="true"]) .outbursts img:nth-child(2) {
+    animation-delay: 3.6s;
+  }
+  body:has(#effects[aria-pressed="true"]) .outbursts img:nth-child(3) {
+    animation-delay: 6.1s;
+  }
+  body:has(#effects[aria-pressed="true"]) .outbursts img:nth-child(4) {
+    animation-delay: 8.6s;
+  }
+}
+@keyframes outburst {
+  0%,
+  11%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  1.8%,
+  8% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+body:has(main[data-step="cleanup"]) {
+  padding-block: 34px;
+}
+main[data-step="cleanup"] {
+  gap: clamp(20px, 4svh, 44px);
+}
+main[data-step="cleanup"] #home {
+  width: clamp(68px, 11svh, 110px);
+}
+main[data-step="cleanup"] h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  min-height: 0;
+}
+#cleanup {
+  gap: clamp(24px, 4svh, 48px);
+}
+#wash {
+  position: relative;
+  width: min(78vw, 49svh, 435px);
+  isolation: isolate;
+}
+#wash::before {
+  content: "";
+  position: absolute;
+  inset: 101% 10% -9%;
+  background: radial-gradient(ellipse, #61303a44, transparent 66%);
+  filter: blur(3px);
+}
+#muck {
+  mask: url(./art/pink-brain.webp) center/contain no-repeat;
+  -webkit-mask: url(./art/pink-brain.webp) center/contain no-repeat;
+}
+#muck i,
+.fleck {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    radial-gradient(ellipse 13% 6% at 32% 19%, #fff9, transparent),
+    radial-gradient(ellipse 40% 30% at 35% 24%, #413b39, transparent),
+    radial-gradient(circle at 45% 42%, #2b2524, #120f10 58%, #050406 73%);
+  box-shadow:
+    inset 0 1px 1px #ffffff33,
+    0 4px 5px #0d030965;
+}
+#muck i:nth-child(3n) {
+  aspect-ratio: 1.25;
+  filter: brightness(0.72);
+}
+#muck i:nth-child(5n) {
+  aspect-ratio: 0.73;
+}
+#muck i:nth-child(3n)::after {
+  content: "";
+  position: absolute;
+  width: 29%;
+  height: 91%;
+  top: 65%;
+  left: 37%;
+  border-radius: 30% 30% 70% 70% / 60% 60% 36% 36%;
+  background:
+    radial-gradient(ellipse 20% 10% at 33% 75%, #ffffff66, transparent),
+    linear-gradient(90deg, #130e10, #272224 30%, #130e10 84%);
+  box-shadow: 0 3px 3px #120c0e44;
+  transform: rotate(-8deg);
+}
+#grin,
+#sparkles {
+  display: none;
+}
+.clean #grin,
+.clean #sparkles {
+  display: block;
+}
+.clean .mind {
+  filter: drop-shadow(0 1px 16px #ffb14855);
+}
+#sparkles i {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #fff 12%, #ffea76 25%, #ffa300 72%);
+  clip-path: polygon(
+    50% 0,
+    60% 35%,
+    72% 42%,
+    100% 50%,
+    72% 58%,
+    60% 65%,
+    50% 100%,
+    40% 65%,
+    28% 58%,
+    0 50%,
+    28% 42%,
+    40% 35%
+  );
+}
+#sparkles i:nth-child(1) {
+  top: 6%;
+  left: 1%;
+}
+#sparkles i:nth-child(2) {
+  top: 32%;
+  left: -5%;
+  width: 6%;
+}
+#sparkles i:nth-child(3) {
+  top: 74%;
+  left: 4%;
+  width: 8%;
+}
+#sparkles i:nth-child(4) {
+  top: 0;
+  right: 6%;
+  width: 8%;
+}
+#sparkles i:nth-child(5) {
+  top: 19%;
+  right: -5%;
+  width: 13%;
+}
+#sparkles i:nth-child(6) {
+  top: 75%;
+  right: 2%;
+  width: 10%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(#effects[aria-pressed="true"]) #sparkles i {
+    animation: gleam 1.25s ease-in-out infinite alternate;
+  }
+  body:has(#effects[aria-pressed="true"]) #sparkles i:nth-child(even) {
+    animation-delay: -1.2s;
+  }
+}
+@keyframes gleam {
+  from {
+    transform: scale(0.5) rotate(-12deg);
+  }
+  to {
+    transform: scale(1.2) rotate(9deg);
+  }
+}
+#wash-meter {
+  width: min(310px, 88%);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font:
+    600 17px ui-monospace,
+    monospace;
+  letter-spacing: -0.04em;
+}
+#wash-meter span {
+  min-width: 9ch;
+  white-space: nowrap;
+}
+#wash-meter div {
+  flex: 1;
+  background: #e7e5e2;
+  border-radius: 8px;
+  height: 13px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 3px #0003;
+}
+#wash-meter i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#ffb641, #ff7714);
+  transform-origin: left;
+}
+#cleanup .key {
+  font-size: clamp(24px, 3vw, 30px);
+  height: clamp(78px, 12svh, 108px);
+  width: min(80vw, 272px);
+  margin: 0;
+}
+@media (max-width: 650px) {
+  main[data-step="spiral"] h1 {
+    font-size: 29px;
+  }
+  #friend {
+    font-size: 18px;
+  }
+  #friend .mind {
+    width: min(54vw, 24svh);
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  body:has(main[data-step="cleanup"]) {
+    padding-block: 14px;
+  }
+  main[data-step="cleanup"] #home {
+    position: absolute;
+    left: 10px;
+    top: 0;
+    width: 52px;
+  }
+  main[data-step="cleanup"] h1 {
+    font-size: 28px;
+  }
+  main[data-step="cleanup"],
+  #cleanup {
+    gap: 14px;
+  }
+  #wash {
+    width: 55svh;
+  }
+  #cleanup .key {
+    height: 56px;
+    font-size: 20px;
+  }
+}
+
+@media (max-height: 740px) and (max-width: 650px) {
+  body:has(main[data-step="spiral"]) {
+    padding-block: 16px 26px;
+  }
+  main[data-step="spiral"],
+  #friend {
+    gap: 10px;
+  }
+  #friend .mind {
+    width: min(50vw, 21svh);
+  }
+  #friend {
+    font-size: 17px;
+  }
+  #friend .key {
+    margin-top: 6px;
+  }
+}

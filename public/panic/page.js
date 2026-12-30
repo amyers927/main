@@ -119,6 +119,7 @@ function screenStep(step, title, panel, focus = "prompt") {
     "oracle",
     "scale",
     "friend",
+    "cleanup",
     "gallery",
     "explore",
   ]) {
@@ -178,7 +179,7 @@ get("save").onclick = () => {
 get("next").onclick = get("back").onclick = choices;
 get("spiral").onclick = () => {
   bounce();
-  screenStep("spiral", "", "friend", "friend");
+  screenStep("spiral", "your brain is like this right now:", "friend");
 };
 get("reset").onclick = () => {
   saved = false;
@@ -349,7 +350,7 @@ function showGallery() {
   };
   painting.src = "./paintings/" + id + ".jpg";
 }
-get("look").onclick = get("pause").onclick = get("retry").onclick = showGallery;
+get("look").onclick = get("washed").onclick = get("retry").onclick = showGallery;
 
 function showExplore() {
   const [id, title, time] = draw(videoDeck, videos);

@@ -516,8 +516,7 @@ body:has(#effects[aria-pressed="false"]) #cue {
     padding-block: 60px 115px;
   }
 }
-h1:focus,
-#friend:focus {
+h1:focus {
   outline: none;
 }
 main > :not(#home) {
@@ -942,12 +941,6 @@ main:is([data-step="spiral"], [data-step="painting"], [data-step="explore"]) h1 
 }
 #friend p {
   text-wrap: balance;
-}
-#scribble {
-  width: min(88%, 420px);
-  height: clamp(85px, 16svh, 155px);
-  object-fit: contain;
-  user-select: none;
 }
 #friend .key,
 #reflection .key {
