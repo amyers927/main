@@ -57,6 +57,7 @@ const CHARACTER_NAMES = [
   "Robert",
   "Alice",
   "Roth",
+  "Hank",
   "Anthony",
   "Chris",
   "Zamin",
@@ -75,6 +76,7 @@ const CHARACTER_FLAGS: Record<string, string> = {
   robert: "🇺🇸🧩",
   alice: "🇨🇳",
   roth: "🇺🇸🚴",
+  hank: "🇮🇳🇵🇭",
   anthony: "🇺🇸",
   chris: "🇺🇸🇬🇧",
   zamin: "🇺🇸🇵🇰",
@@ -287,7 +289,7 @@ function getBookAdvice(playerCards: Card[], dealerUp: Card | undefined) {
 }
 
 function actorLine(name: string, action: "hit" | "stand") {
-  if (name === "Alice") {
+  if (name === "Hank" || name === "Alice") {
     return action === "hit" ? `${name}: "Hit."` : `${name}: "Stay."`;
   }
   if (name === "Robert") {
@@ -645,7 +647,7 @@ export function RoxaneBlackjack() {
   function startOgMode() {
     const brazil = makeRandoIdentityForCountry("Brazil");
     const nextOccupants: Occupant[] = [
-      { id: "friend-og-anthony", name: "Anthony", kind: "friend", flags: getFlagsForName("Anthony") },
+      { id: "friend-og-hank", name: "Hank", kind: "friend", flags: getFlagsForName("Hank") },
       { id: "friend-og-robert", name: "Robert", kind: "friend", flags: getFlagsForName("Robert") },
       { id: "friend-og-alice", name: "Alice", kind: "friend", flags: getFlagsForName("Alice") },
       { id: "friend-og-roth", name: "Roth", kind: "friend", flags: getFlagsForName("Roth") },
@@ -770,7 +772,12 @@ export function RoxaneBlackjack() {
       const summary = nextPlayerHands.map((hand, idx) => `H${idx + 1}:${hand.result ?? "—"}`).join(" ");
       nextSeats[playerSeatIdx] = { ...nextSeats[playerSeatIdx], result: summary };
     }
-    setDialogue("");
+    const hankSeat = nextSeats.find((seat) => normalizeName(seat.name) === "hank");
+    if (hankSeat && (hankSeat.result === "LOSE" || hankSeat.result === "BUST")) {
+      setDialogue('Hank: "Nuts."');
+    } else {
+      setDialogue("");
+    }
     setBrokeOutcome("");
 
     setBankroll((prev) => Number(Math.max(0, prev + bankrollDelta).toFixed(2)));
