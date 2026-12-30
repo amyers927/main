@@ -8,10 +8,13 @@
     <title>are you having a panic attack?</title>
     <link rel="icon" href="./sun.webp" />
     <link rel="stylesheet" href="./style.css?v=3" />
-    <script defer src="./page.js?v=3"></script>
+    <script defer src="./page.js?v=4"></script>
+    <link rel="stylesheet" href="./future.css" />
+    <script defer src="./future.js"></script>
   </head>
   <body>
     <div id="background"></div>
+    <div id="field-effects" aria-hidden="true"></div>
     <aside>
       <button id="effects" class="dial" aria-label="Background effects" aria-pressed="true">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -105,6 +108,63 @@
         <button class="key compact" id="past"><span>replaying the past for clues?</span></button>
         <button class="key compact" id="future"><span>worried about the future?</span></button>
         <button class="key compact" id="spiral"><span>just spiraling?</span></button>
+      </section>
+      <section id="meadow" hidden>
+        <button
+          id="grass"
+          aria-label="Drag the hand across the grass, or hold an arrow key"
+          aria-describedby="grass-count"
+        >
+          <span id="trail" aria-hidden="true"></span>
+          <span id="palm" aria-hidden="true">
+            <svg
+              viewBox="0 0 180 44"
+              fill="none"
+              stroke="white"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M26 22H4l10-10M4 22l10 10M154 22h22l-10-10M176 22l-10 10" />
+            </svg>
+          </span>
+        </button>
+        <div class="lawn-meter">
+          <div id="growth" aria-hidden="true"><div></div></div>
+          <span id="grass-count" role="timer" aria-label="Grass progress">0 / 100</span>
+        </div>
+      </section>
+      <section id="oracle" hidden>
+        <button id="crystal" aria-label="Shake the crystal ball">
+          <span class="orb-body" aria-hidden="true">
+            <span class="plinth"></span>
+            <span class="globe">
+              <span class="sky"></span>
+              <span class="glint"></span>
+            </span>
+          </span>
+          <svg
+            class="wiggle"
+            viewBox="0 0 360 110"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M31 18Q14 51 29 84M11 33Q4 52 10 69M329 18Q346 51 331 84M349 33Q356 52 350 69" />
+          </svg>
+        </button>
+        <div id="reading" hidden>
+          <p>you’re really smart, and sometimes you can be right about things.</p>
+          <p>
+            but for a moment, i wish you could look back in time and see all the time you wasted worrying
+            about stuff that never happened.
+          </p>
+          <p>and maybe you can even remember those times.</p>
+          <p><strong>you’re still here, after all.</strong></p>
+          <button class="key compact orange" id="after-ball"><span>continue</span></button>
+        </div>
       </section>
       <section id="scale" hidden>
         <div class="reading">

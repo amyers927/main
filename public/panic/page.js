@@ -112,6 +112,8 @@ function screenStep(step, title, panel, focus = "prompt") {
     "exercise",
     "trivia",
     "choices",
+    "meadow",
+    "oracle",
     "scale",
     "friend",
     "gallery",
@@ -171,7 +173,6 @@ get("save").onclick = () => {
   saveFact(!saved);
 };
 get("next").onclick = get("back").onclick = choices;
-get("future").onclick = finish;
 get("spiral").onclick = () => {
   bounce();
   screenStep("spiral", "try this for a second.", "friend");
@@ -574,6 +575,10 @@ const portraits = [
   "faraday",
 ];
 let portraitsLeft = [];
+const mysticalPhotos = [
+  7221627, 7179798, 13011928, 13099808, 7179799, 31584091, 28867320, 7182616, 6871034, 6014339,
+];
+const mysticalDeck = [];
 const photoMs = 5000,
   weatherMs = 8000;
 
@@ -585,9 +590,10 @@ function place(node, creditHeight = 0) {
     heading,
     document.querySelector("aside"),
     ...main.querySelectorAll(":scope > :not(#home):not(h1)"),
+    ...document.querySelectorAll("#field-effects img"),
   ];
   const rects = zones
-    .filter((el) => el.offsetWidth && el.offsetHeight)
+    .filter((el) => el !== node && el.offsetWidth && el.offsetHeight)
     .map((el) => el.getBoundingClientRect());
   const w = node.offsetWidth,
     h = node.offsetHeight;
@@ -653,12 +659,13 @@ function weather(type) {
     schedulePhoto(true);
   }, weatherMs);
 }
-function showPhoto(photo, name) {
+function showPhoto(photo, name, duration = photoMs) {
   if (!photo.naturalWidth) return;
   const ratio = photo.naturalWidth / photo.naturalHeight;
   const portrait = Boolean(name);
   if (portrait) photo.className = "portrait";
   photo.width = Math.round(Math.min(random(360, 500), innerWidth * 0.65, innerHeight * 0.5 * ratio));
+  photo.style.animationDuration = duration + "ms";
   background.append(photo);
   if (!place(photo, name === "archer" ? 26 : 0)) {
     photo.remove();
@@ -675,7 +682,7 @@ function showPhoto(photo, name) {
     credit.style.left = photo.style.left;
     background.append(credit);
   }
-  cleanup = setTimeout(clearBackground, photoMs);
+  cleanup = setTimeout(clearBackground, duration);
 }
 
 function clearBackground() {
@@ -706,26 +713,30 @@ function cancelPhoto() {
 function schedulePhoto(first = false) {
   if (weatherActive || document.hidden || effects.ariaPressed !== "true") return;
   const step = main.dataset.step;
+  const mystical = step === "shake" || step === "fortune";
   const portrait = step === "scale" || step === "result";
   // Keep other images out of the way while reading or looking at the painting.
-  if (!portrait && !["intro", "again", "clicks"].includes(step)) return;
+  if (!portrait && !mystical && !["intro", "again", "clicks"].includes(step)) return;
   const photo = new Image();
   photo.alt = "";
   let name;
-  if (portrait) {
+  if (mystical) {
+    photo.src = "./future/" + draw(mysticalDeck, mysticalPhotos) + ".webp";
+  } else if (portrait) {
     name = draw(portraitsLeft, portraits);
     photo.src = "./art/" + name + ".webp";
   } else {
     photo.src = "./photos/" + draw(pool, photos) + ".jpg";
   }
   let delay = random(13000, 17000);
+  if (mystical) delay = first ? 350 : random(3500, 5000);
   if (portrait) delay = first ? 600 : random(6100, 8000);
   if (step === "clicks") delay = first ? random(3000, 5000) : random(9500, 13000);
   nextEffect = setTimeout(async () => {
     const token = nextEffect;
     if (!photo.naturalWidth) await photo.decode().catch(() => {});
     if (token !== nextEffect) return;
-    showPhoto(photo, name);
+    showPhoto(photo, name, mystical ? 2900 : photoMs);
     schedulePhoto();
   }, delay);
 }
